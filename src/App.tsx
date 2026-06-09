@@ -5,6 +5,7 @@ import ToastBridge from '@/components/ToastBridge';
 import Generator from '@/pages/Generator';
 import Splitter from '@/pages/Splitter';
 import Library from '@/pages/Library';
+import Similarity from '@/pages/Similarity';
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
               <Route path="/generator" element={<Generator />} />
               <Route path="/splitter" element={<Splitter />} />
               <Route path="/library" element={<Library />} />
+              <Route path="/similarity" element={<Similarity />} />
               <Route path="*" element={<Navigate to="/generator" replace />} />
             </Routes>
           </main>

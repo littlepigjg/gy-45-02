@@ -64,3 +64,51 @@ export interface SplitIcon {
   height: number;
   name: string;
 }
+
+export type SimilarityAlgorithm = 'phash' | 'histogram' | 'ssim' | 'combined';
+
+export type ViewMode = 'grid' | 'matrix' | 'list';
+
+export interface IconFeatures {
+  iconId: string;
+  name: string;
+  width: number;
+  height: number;
+  phash: string;
+  histogram: number[];
+  grayPixels: number[];
+  dataUrl: string;
+}
+
+export interface SimilarityPair {
+  iconAId: string;
+  iconBId: string;
+  similarity: number;
+  algorithm: SimilarityAlgorithm;
+}
+
+export interface SimilarityMatrixData {
+  icons: IconFeatures[];
+  matrix: number[][];
+  algorithm: SimilarityAlgorithm;
+}
+
+export interface SimilarityConfig {
+  algorithm: SimilarityAlgorithm;
+  threshold: number;
+  viewMode: ViewMode;
+}
+
+export interface SimilarityReport {
+  generatedAt: number;
+  algorithm: SimilarityAlgorithm;
+  threshold: number;
+  totalIcons: number;
+  similarPairs: Array<{
+    iconAName: string;
+    iconBName: string;
+    similarity: number;
+    iconADataUrl: string;
+    iconBDataUrl: string;
+  }>;
+}
